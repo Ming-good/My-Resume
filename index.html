@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>이민규 - Backend Engineer</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans KR', sans-serif;
+      color: #e0e0e0;
+      background: #202124;
+      line-height: 1.7;
+      padding: 60px 80px;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      gap: 80px;
+      padding-bottom: 50px;
+    }
+
+    .header-left {
+      width: 240px;
+      flex-shrink: 0;
+    }
+
+    .header-right {
+      flex: 1;
+      padding-top: 8px;
+      border-top: 1px solid white;
+    }
+
+    strong {
+      font-size:15px;
+      color:#E9ECEF;
+    }
+
+    h1 {
+      font-size: 48px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .name-dot {
+      color: #20C997;
+    }
+
+    .nickname {
+      font-size: 28px;
+      font-weight: 600;
+      color: #20C997;
+      margin-bottom: 16px;
+      margin-top:-23px;
+    }
+
+    .job-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 24px;
+    }
+
+    .contact-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: #20C997;
+      margin-bottom: 4px;
+      margin-top: 16px;
+    }
+
+    .contact-value {
+      font-size: 14px;
+      color: #b0b0b0;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #20C997;
+      margin-bottom: -8px;
+    }
+
+    .section-link {
+      font-size: 14px;
+      color: #b0b0b0;
+      text-decoration: none;
+    }
+
+    .section-link:hover {
+      text-decoration: underline;
+    }
+
+    .introduce-box {
+      margin-top: 24px;
+    }
+
+    .introduce-text {
+      font-size: 15px;
+      color: #d0d0d0;
+      line-height: 1.8;
+      margin-top:5px;
+    }
+
+    /* Main Content */
+    .main-section {
+      display: flex;
+      gap: 80px;
+      padding: 40px 0;
+    }
+
+    .main-section-label {
+      width: 240px;
+      flex-shrink: 0;
+    }
+
+    .main-section-label h2 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #20C997;
+      padding-bottom: 12px;
+    }
+
+    .label-line {
+      width: 40px;
+      height: 1px;
+      background: white;
+    }
+
+    .main-section-content {
+      flex: 1;
+      padding-top: 8px;
+      border-top: 1px solid white;
+    }
+
+    .company-name {
+      font-size: 24px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .company-period {
+      font-size: 14px;
+      color: #9a9a9a;
+      margin-bottom: 8px;
+    }
+
+    .company-desc {
+      font-size: 14px;
+      font-weight: 600;
+      color: #b0b0b0;
+      margin-bottom: 4px;
+    }
+
+    .company-sub {
+      font-size: 13px;
+      color: #808080;
+      margin-bottom: 24px;
+    }
+
+    /* Added: Service & Tech Stack Container */
+    .service-stack-container {
+      display: flex;
+      gap: 40px;
+      margin-bottom: 40px;
+      background: #2D2D2D;
+      padding: 20px;
+      border-radius: 8px;
+    }
+
+    .info-column {
+      flex: 1;
+    }
+
+    .info-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    .info-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .info-list li {
+      font-size: 14px;
+      color: #c0c0c0;
+      margin-bottom: 8px;
+      padding-left: 12px;
+      position: relative;
+    }
+
+    .info-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: #808080;
+    }
+
+    .period-text {
+      color: #808080;
+      font-size: 13px;
+    }
+
+    .core-experience-header {
+      font-size: 18px;
+      font-weight: 700;
+      color: #20C997;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #333;
+      padding-bottom: 8px;
+    }
+
+    .experience-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 12px;
+      margin-top: 24px;
+    }
+
+    .experience-title:first-of-type {
+      margin-top: 0;
+    }
+
+    .experience-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .experience-list li {
+      font-size: 14px;
+      color: #E9ECEF;
+      margin-bottom: 8px;
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .experience-list li::before {
+      content: "-";
+      position: absolute;
+      left: 0;
+      color: #808080;
+    }
+
+    /* Skill Section */
+    .skill-category {
+      margin-bottom: 32px;
+    }
+
+    .skill-category:last-child {
+      margin-bottom: 0;
+    }
+
+    .skill-category-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    .education-period {
+      font-size: 14px;
+      color: #9a9a9a;
+      margin-bottom: 8px;
+      margin-top:-10px;
+    }
+
+    .education-desc {
+      font-size: 14px;
+      font-weight: 600;
+      color: #b0b0b0;
+      margin-bottom: 4px;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 30px 20px;
+      }
+
+      .header {
+        flex-direction: column;
+        gap: 30px;
+      }
+
+      .header-left {
+        width: 100%;
+      }
+
+      .header-right {
+        padding-top: 30px;
+      }
+
+      .main-section {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .main-section-label {
+        width: 100%;
+      }
+
+      .main-section-content {
+        padding-top: 20px;
+      }
+
+      .service-stack-container {
+        flex-direction: column;
+        gap: 24px;
+      }
+    }
+    /* 하위 리스트(중첩 리스트) 디자인 */
+    .experience-list .sub-experience-list {
+      list-style: none;
+      padding-top: 8px;
+      margin-bottom: 4px;
+      padding-left: 0;
+    }
+
+    .experience-list .sub-experience-list li {
+      font-size: 14px;
+      color: #E9ECEF; /* 부모 리스트보다 살짝 연한 색상 */
+      margin-bottom: 6px;
+      padding-left: 20px; /* 안쪽으로 들여쓰기 */
+    }
+
+    /* 하위 리스트의 불릿 기호 변경 (가로줄 -> 빈 동그라미) */
+    .experience-list .sub-experience-list li::before {
+      content: "◦";
+      left: 6px;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="header-left">
+      <h1>이민규<span class="name-dot">.</span></h1>
+      <div class="nickname">(Ming)</div>
+      <div class="job-title">Backend Engineer</div>
+
+      <div class="contact-label">Mail</div>
+      <div class="contact-value">mk.lee.server@outlook.kr</div>
+
+      <div class="contact-label">Phone</div>
+      <div class="contact-value">010-6687-7665</div>
+    </div>
+
+    <div class="header-right">
+      <br/>
+      <div class="section-title">Github</div>
+      <a href="https://github.com/Ming-good" class="section-link" target="_blank">https://github.com/Ming-good</a>
+
+      <div class="introduce-box">
+        <div class="section-title">Introduce</div>
+        <p class="introduce-text">
+          일일 사용자 10 ~ 15만 명의 회원을 보유한 KFC APP 서버를 책임지며 시스템 전반의 개발&설계를 담당하고 있습니다.<br>
+          특히 Spring3.1기반의 레거시 시스템을 Spring Boot2.7로 전환하는 마이그레이션을 성공적으로 이루어냈습니다.<br>
+          해야하는 일을 넘어 하고싶은 일을 찾아 실행하고, Business 관점에서 생각합니다.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="main-section">
+    <div class="main-section-label">
+      <div class="label-line"></div>
+      <br/>
+      <h2>Career.</h2>
+    </div>
+    <div class="main-section-content">
+      <br/>
+      <div class="company-name">(주)케이지이니시스 / Backend Engineer</div>
+      <div class="company-period">2021.12 ~ current</div>
+      <div class="company-desc">KG INICIS.</div>
+      <div class="company-sub">Payment Gateway Service (kginicis.com)</div>
+
+      <div class="service-stack-container">
+        <div class="info-column">
+          <div class="info-title">Service</div>
+          <ul class="info-list">
+            <li>KFC APP Service 운영&개발 <span class="period-text">- (2023.01 ~ current)</span></li>
+            <li>Paypop(Offline PG Service) 운영&개발 <span class="period-text">- (2021.11 ~ current)</span></li>
+            <li>사내 선불지급수단 Service 운영&개발 <span class="period-text">- (2021.11 ~ current)</span></li>
+          </ul>
+        </div>
+        <div class="info-column">
+          <div class="info-title">Environment & Tech Stack</div>
+          <ul class="info-list">
+            <li><strong>KFC</strong> : Java8, Spring Boot2.7, Netty, Mybatis, Oracle</li>
+            <li><strong>Paypop</strong> : Java8, Spring MVC, Mybatis, Oracle</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="core-experience-header">Core Experience</div>
+
+      <div class="experience-title">Legacy 시스템 현대화</div>
+      <ul class="experience-list">
+        <li><strong>Spring Boot 마이그레이션 주도:</strong> Spring3.1/JDK1.7 기반의 노후 시스템을 Spring Boot 2.7/JDK1.8 환경으로 성공적으로 전환</li>
+        <li><strong>Logging 개선:</strong> 로깅 프레임워크 최적화(AsyncAppender, AsyncLogger 적용)</li>
+        <li><strong>통신유틸 현대화:</strong> 저수준 통신구조(Apache HttpClient, InputStream, Netty)를 WebClient로 통합하여 유지보수성 향상</li>
+        <li><strong>모니터링 툴 연동:</strong>  Promethus, Grafana, Loki 연동을 통한 시스템 리소스 지표 가시화</li>
+      </ul>
+
+      <div class="experience-title">가맹점별 직정산 대응을 위한 결제 구조 개선</div>
+      <ul class="experience-list">
+        <li><strong>KFC 전금법 대응 결제-정산 프로세스 재설계:</strong> 전금법 대응을 위해 기존 단일 MID 결제 구조를 1:N 매핑 및 동적 라우팅 구조로 재설계</li>
+        <li><strong>PG사 전환:</strong> 노후화된 기존 PG 서비스를 이니시스로 전환(휴대폰, 계좌이체)</li>
+        <li> <strong>결제 로직 추상화: </strong>
+          <ul class="sub-experience-list">
+            <li>모놀리식 분기(if-else)처리된 11개의 결제 수단을 객체지향 기반으로 재설계</li>
+            <li>Factory/Strategy/Adapter 패턴을 조합하여 결제 수단별 인터페이스 표준화</li>
+          </ul>
+        </li>
+      </ul>
+
+      <div class="experience-title">비동기 전환을 통한 서비스 응답 성능 최적화</div>
+      <ul class="experience-list">
+        <li><strong>문제:</strong> Braze 마케팅 솔루션 연동 개발 초기에 설계된 동기식 API 통신이 메인 서비스의 I/O 블로킹과 응답 지연을 유발</li>
+        <li><strong>해결:</strong>
+          <ul class="sub-experience-list">
+            <li>초기 JDK 1.7 환경에서 Netty 기반 커스텀 유틸로 비동기 격리 구현</li>
+            <li>특정 API I/O블로킹 지연 응답속도를 약 8s → 200ms 개선</li>
+            <li>이후 현대화 프로젝트를 통해 WebClient로 마이그레이션하며 코드 가독성 및 유지보수성 확보</li>
+          </ul>
+        </li>
+        <li>해당 경험을 통해 동시성제어, 논블로킹 지식을 내재화 했으며 이는 현대화 프로젝트에서 WebFlux 및 CompletableFuture를 활용한 최적화 설계의 밑거름이 됨</li>
+      </ul>
+
+      <div class="experience-title">대규모 데이터 처리 및 배치 시스템 최적화</div>
+      <ul class="experience-list">
+        <li><strong>대용량 운영 데이터 조회 성능 최적화:</strong>  백오피스 내 Keyset 기법 도입 및 멀티 스레드 병렬 조회를 통해 메모리 안정성 확보 및 조회 속도 개선(3m+ → 5s)</li>
+        <li><strong>배치 수행 시간 단축:</strong> 대량 데이터 처리 시 커넥션 장기간 점유하는 구조적 문제를 Streaming, Chunk단위 병렬화 및 테이블 파티셔닝을 통해 문제 해결 및 최적화 </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="main-section">
+    <div class="main-section-label">
+      <div class="label-line"></div>
+      <br/>
+      <h2>Skill.</h2>
+    </div>
+    <div class="main-section-content">
+      <div class="skill-category">
+        <br/>
+        <div class="skill-category-title">Core Back-end Engineering</div>
+        <ul class="experience-list">
+          <li>Java8 기반 대규모 트래픽 처리를 위한 멀티스레드 프로그래밍 및 비동기 로직 설계 경험</li>
+          <li>레거시(3.1) 시스템의 부트 마이그레이션 및 구조 고도화 경험</li>
+          <li>Oracle 기반 대용량 데이터 쿼리 튜닝, 인덱스 설계 및 Keyset Pagination 최적화 경험</li>
+          <li>jstack 등 JVM 프로파일링 도구를 활용한 스레드 락 분석 및 락 해소 경험</li>
+          <li>객체지향 디자인 패턴을 활용한 결제 도메인 추상화 및 의존성 분리 설계</li>
+        </ul>
+      </div>
+
+      <div class="skill-category">
+        <div class="skill-category-title">Modern Tech Exploration (Personal Project)</div>
+        <ul class="experience-list">
+          <li>Kotlin & Coroutine 비동기 프로그래밍 기반의 논블로킹 아키텍처 연구</li>
+          <li>Project Reactor 리액티브 스트림즈를 활용한 효율적인 데이터 스트리밍 및 리소스 관리 기법 탐구</li>
+          <li><strong>[개인 학습]</strong> Spring Batch의 Chunk 지향 프로세싱을 활용한 대용량 데이터 처리 구조 설계 (토이 프로젝트)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="main-section">
+    <div class="main-section-label">
+      <div class="label-line"></div>
+      <br/>
+      <h2>Education.</h2>
+    </div>
+    <div class="main-section-content">
+      <div class="skill-category">
+        <br/>
+        <div class="skill-category-title">컴퓨터 공학과</div>
+        <div class="education-period">2020.02 졸업</div>
+        <div class="education-desc">경남대학교 - 경남 창원시</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="main-section">
+    <div class="main-section-label">
+      <div class="label-line"></div>
+      <br/>
+      <h2>Certificate.</h2>
+    </div>
+    <div class="main-section-content">
+      <div class="skill-category">
+        <br/>
+        <div class="skill-category-title">정보처리기사</div>
+        <div class="education-period">2019.09 취득</div>
+        <div class="education-desc">한국산업인력공단</div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
