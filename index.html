@@ -13,89 +13,160 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans KR', sans-serif;
-      color: #e0e0e0;
-      background: #202124;
+      color: #333333;
+      background: #ffffff;
       line-height: 1.7;
-      padding: 60px 80px;
+      padding: 40px 0;
     }
 
     .container {
-      max-width: 1400px;
+      max-width: 900px;
       margin: 0 auto;
+      padding: 0 40px;
     }
 
     /* Header */
     .header {
       display: flex;
-      gap: 80px;
-      padding-bottom: 50px;
+      align-items: flex-start;
+      gap: 60px;
     }
 
     .header-left {
-      width: 240px;
+      width: 160px;
       flex-shrink: 0;
+    }
+
+    /* 프로필 사진 스타일 */
+    .photo-upload-container {
+      position: relative;
+      width: 140px;
+      height: 140px;
+      margin: 0 auto 5px auto;
+      border: 2px solid #e9ecef;
+      border-radius: 50%;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #f8f9fa;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .photo-upload-container:hover {
+      background: #e9ecef;
+    }
+
+    .profile-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .photo-upload-container::before {
+      content: "내 사진";
+      color: #adb5bd;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .photo-upload-container[data-has-photo="true"]::before {
+      display: none;
+    }
+
+    .photo-upload-container[data-has-photo="true"] .profile-photo {
+      display: block;
+    }
+
+    .photo-input {
+      display: none;
+    }
+
+    .photo-label {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background-color: rgba(255, 255, 255, 0.8);
+      color: #0ca678;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      z-index: 10;
+      border: 1px solid #0ca678;
+    }
+
+    .photo-label:hover {
+      background-color: #0ca678;
+      color: #ffffff;
     }
 
     .header-right {
       flex: 1;
       padding-top: 8px;
-      border-top: 1px solid white;
+      border-top: 2px solid #333;
     }
 
     strong {
-      font-size:15px;
-      color:#E9ECEF;
+      font-size: 12px;
+      color: #111111;
     }
 
     h1 {
-      font-size: 48px;
+      font-size: 31px;
       font-weight: 700;
-      color: #ffffff;
+      color: #111111;
       margin-bottom: 4px;
+      margin-top: 0;
     }
 
     .name-dot {
-      color: #20C997;
+      color: #0ca678;
     }
 
     .nickname {
-      font-size: 28px;
+      font-size: 17px;
       font-weight: 600;
-      color: #20C997;
-      margin-bottom: 16px;
-      margin-top:-23px;
+      color: #0ca678;
+      margin-bottom: 8px;
+      margin-top: -15px;
     }
 
     .job-title {
       font-size: 16px;
       font-weight: 600;
-      color: #ffffff;
-      margin-bottom: 24px;
+      color: #333333;
+      margin-bottom: 15px;
     }
 
     .contact-label {
       font-size: 14px;
-      font-weight: 600;
-      color: #20C997;
-      margin-bottom: 4px;
-      margin-top: 16px;
+      font-weight: 700;
+      color: #0ca678;
+      margin-bottom: 2px;
+      margin-top: 10px;
     }
 
     .contact-value {
-      font-size: 14px;
-      color: #b0b0b0;
+      font-size: 12px;
+      color: #555555;
     }
 
     .section-title {
-      font-size: 18px;
+      font-size: 16px;
       font-weight: 700;
-      color: #20C997;
-      margin-bottom: -8px;
+      color: #0ca678;
+      margin-bottom: -5px;
+      margin-top:10px;
     }
 
     .section-link {
-      font-size: 14px;
-      color: #b0b0b0;
+      font-size: 12px;
+      color: #555555;
       text-decoration: none;
     }
 
@@ -108,77 +179,110 @@
     }
 
     .introduce-text {
-      font-size: 15px;
-      color: #d0d0d0;
+      font-size: 12px;
+      color: #444444;
       line-height: 1.8;
-      margin-top:5px;
+      margin-top: 5px;
+    }
+
+    /* 시선을 뺏지 않는 자연스러운 인라인 텍스트 키워드 스타일 */
+    .summary-keywords {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 14px;
+    }
+
+    .keyword-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: #868e96; /* 차분한 회색으로 톤다운 */
+    }
+
+    /* 요소 사이의 작은 점(Dot) 구분자 */
+    .keyword-tag:not(:last-child)::after {
+      content: "";
+      display: inline-block;
+      width: 3px;
+      height: 3px;
+      background-color: #ced4da;
+      border-radius: 50%;
+      margin: 0 10px;
+      vertical-align: middle;
+    }
+
+    .header-right-bottom {
+      margin-top: 25px;
     }
 
     /* Main Content */
     .main-section {
       display: flex;
-      gap: 80px;
-      padding: 40px 0;
+      align-items: flex-start;
+      gap: 60px;
+      padding: 20px 0;
+      page-break-inside: avoid;
     }
 
     .main-section-label {
-      width: 240px;
+      width: 160px;
       flex-shrink: 0;
     }
 
     .main-section-label h2 {
-      font-size: 20px;
+      font-size: 16px;
       font-weight: 700;
-      color: #20C997;
+      color: #0ca678;
       padding-bottom: 12px;
+      margin-top: 0;
     }
 
     .label-line {
       width: 40px;
-      height: 1px;
-      background: white;
+      height: 2px;
+      background: #333;
+      margin-bottom: 16px;
     }
 
     .main-section-content {
       flex: 1;
       padding-top: 8px;
-      border-top: 1px solid white;
+      border-top: 2px solid #333;
     }
 
     .company-name {
-      font-size: 24px;
+      font-size: 20px;
       font-weight: 700;
-      color: #ffffff;
-      margin-bottom: 4px;
+      color: #111111;
     }
 
     .company-period {
-      font-size: 14px;
-      color: #9a9a9a;
-      margin-bottom: 8px;
+      font-size: 11px;
+      color: #868e96;
+      margin-bottom: 6px;
     }
 
     .company-desc {
-      font-size: 14px;
-      font-weight: 600;
-      color: #b0b0b0;
-      margin-bottom: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #495057;
     }
 
     .company-sub {
-      font-size: 13px;
-      color: #808080;
-      margin-bottom: 24px;
+      font-size: 11px;
+      color: #868e96;
+      margin-bottom: 20px;
     }
 
-    /* Added: Service & Tech Stack Container */
+    /* Service & Tech Stack Container */
     .service-stack-container {
       display: flex;
-      gap: 40px;
-      margin-bottom: 40px;
-      background: #2D2D2D;
+      gap: 30px;
+      margin-bottom: 30px;
+      background: #f8f9fa;
       padding: 20px;
       border-radius: 8px;
+      border: 1px solid #e9ecef;
     }
 
     .info-column {
@@ -186,9 +290,9 @@
     }
 
     .info-title {
-      font-size: 16px;
+      font-size: 14px;
       font-weight: 700;
-      color: #ffffff;
+      color: #111111;
       margin-bottom: 12px;
     }
 
@@ -198,8 +302,8 @@
     }
 
     .info-list li {
-      font-size: 14px;
-      color: #c0c0c0;
+      font-size: 11px;
+      color: #495057;
       margin-bottom: 8px;
       padding-left: 12px;
       position: relative;
@@ -209,29 +313,30 @@
       content: "•";
       position: absolute;
       left: 0;
-      color: #808080;
+      color: #adb5bd;
     }
 
     .period-text {
-      color: #808080;
-      font-size: 13px;
+      color: #868e96;
+      font-size: 12px;
     }
 
     .core-experience-header {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 700;
-      color: #20C997;
+      color: #0ca678;
       margin-bottom: 16px;
-      border-bottom: 1px solid #333;
+      border-bottom: 1px solid #ccced1;
       padding-bottom: 8px;
     }
 
     .experience-title {
-      font-size: 17px;
+      font-size: 14px;
       font-weight: 700;
-      color: #ffffff;
-      margin-bottom: 12px;
+      color: #111111;
+      margin-bottom: 8px;
       margin-top: 24px;
+      page-break-after: avoid;
     }
 
     .experience-title:first-of-type {
@@ -244,23 +349,46 @@
     }
 
     .experience-list li {
-      font-size: 14px;
-      color: #E9ECEF;
+      font-size: 12px;
+      color: #333333;
       margin-bottom: 8px;
-      padding-left: 16px;
+      padding-left: 14px;
       position: relative;
+      line-height: 1.4;
     }
 
     .experience-list li::before {
       content: "-";
       position: absolute;
       left: 0;
-      color: #808080;
+      color: #adb5bd;
+    }
+
+    /* Sub List */
+    .experience-list .sub-experience-list {
+      list-style: none;
+      padding-top: 6px;
+      margin-bottom: 4px;
+      padding-left: 0;
+    }
+
+    .experience-list .sub-experience-list li {
+      font-size: 13px;
+      color: #495057;
+      margin-bottom: 6px;
+      padding-left: 18px;
+    }
+
+    .experience-list .sub-experience-list li::before {
+      content: "◦";
+      left: 4px;
+      color: #adb5bd;
     }
 
     /* Skill Section */
     .skill-category {
-      margin-bottom: 32px;
+      margin-bottom: 24px;
+      page-break-inside: avoid;
     }
 
     .skill-category:last-child {
@@ -268,81 +396,87 @@
     }
 
     .skill-category-title {
-      font-size: 17px;
+      font-size: 14px;
       font-weight: 700;
-      color: #ffffff;
+      color: #111111;
       margin-bottom: 12px;
     }
 
     .education-period {
-      font-size: 14px;
-      color: #9a9a9a;
-      margin-bottom: 8px;
-      margin-top:-10px;
+      font-size: 11px;
+      color: #868e96;
+      margin-bottom: 4px;
+      margin-top: 4px;
     }
 
     .education-desc {
-      font-size: 14px;
+      font-size: 11px;
       font-weight: 600;
-      color: #b0b0b0;
-      margin-bottom: 4px;
+      color: #495057;
     }
 
-    @media (max-width: 768px) {
+    /* Print Optimization */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm;
+      }
+
       body {
-        padding: 30px 20px;
+        font-size: 12pt;
+        line-height: 1.5;
       }
 
-      .header {
-        flex-direction: column;
-        gap: 30px;
-      }
-
-      .header-left {
+      .container {
         width: 100%;
+        max-width: 100%;
+        padding: 0;
       }
 
-      .header-right {
-        padding-top: 30px;
+      .header-left, .main-section-label {
+        width: 120px !important;
+        flex-shrink: 0;
       }
 
-      .main-section {
-        flex-direction: column;
-        gap: 20px;
+      h1 { font-size: 19pt !important; }
+      h2 { font-size: 10pt !important;}
+      .keyword-tag {
+        font-size: 8px;
+        !important;
+      }
+      .contact-label {font-size: 10px; !important;}
+      .introduce-text{ font-size: 8pt !important;}
+      .nickname { font-size: 12pt; !important; }
+      .section-title {font-size: 10pt !important;}
+      .company-name { font-size: 12pt !important; }
+      .core-experience-header{font-size: 11pt !important;}
+      .info-title{font-size: 9pt !important;}
+      .info-list li, .period-text{font-size: 7pt !important;}
+      .experience-title { font-size: 9pt !important; }
+      .skill-category-title{font-size: 9pt !important;}
+      strong {font-size: 10px !important;}
+      .experience-list li { font-size: 8pt !important; }
+      .sub-experience-list li {font-size: 8pt !important;}
+      .contact-value{font-size: 7pt !important;}
+      .job-title{font-size: 10pt !important;}
+      .education-period{font-size: 6pt !important;}
+      .education-desc{font-size: 7pt !important;}
+      .section-link {
+        font-size: 9px !important;
       }
 
-      .main-section-label {
-        width: 100%;
+      .header, .main-section {
+        gap: 40px !important;
       }
 
-      .main-section-content {
-        padding-top: 20px;
+      .photo-upload-container {
+        width: 100px !important;
+        height: 100px !important;
+        margin-bottom: 20px !important;
       }
-
-      .service-stack-container {
-        flex-direction: column;
-        gap: 24px;
+      .photo-label {
+        display: none !important;
       }
-    }
-    /* 하위 리스트(중첩 리스트) 디자인 */
-    .experience-list .sub-experience-list {
-      list-style: none;
-      padding-top: 8px;
-      margin-bottom: 4px;
-      padding-left: 0;
-    }
-
-    .experience-list .sub-experience-list li {
-      font-size: 14px;
-      color: #E9ECEF; /* 부모 리스트보다 살짝 연한 색상 */
-      margin-bottom: 6px;
-      padding-left: 20px; /* 안쪽으로 들여쓰기 */
-    }
-
-    /* 하위 리스트의 불릿 기호 변경 (가로줄 -> 빈 동그라미) */
-    .experience-list .sub-experience-list li::before {
-      content: "◦";
-      left: 6px;
     }
   </style>
 </head>
@@ -350,6 +484,12 @@
 <div class="container">
   <div class="header">
     <div class="header-left">
+      <div class="photo-upload-container" id="photo-upload-container" onclick="document.getElementById('photo-input').click();">
+        <img src="" alt="내 사진" class="profile-photo" id="profile-photo">
+      </div>
+      <input type="file" id="photo-input" accept="image/*" class="photo-input">
+      <label for="photo-input" class="photo-label" id="photo-label">사진 추가</label>
+
       <h1>이민규<span class="name-dot">.</span></h1>
       <div class="nickname">(Ming)</div>
       <div class="job-title">Backend Engineer</div>
@@ -362,10 +502,6 @@
     </div>
 
     <div class="header-right">
-      <br/>
-      <div class="section-title">Github</div>
-      <a href="https://github.com/Ming-good" class="section-link" target="_blank">https://github.com/Ming-good</a>
-
       <div class="introduce-box">
         <div class="section-title">Introduce</div>
         <p class="introduce-text">
@@ -373,6 +509,19 @@
           특히 Spring3.1기반의 레거시 시스템을 Spring Boot2.7로 전환하는 마이그레이션을 성공적으로 이루어냈습니다.<br>
           해야하는 일을 넘어 하고싶은 일을 찾아 실행하고, Business 관점에서 생각합니다.
         </p>
+
+        <div class="summary-keywords">
+          <span class="keyword-tag">Spring 3.1 → Boot 2.7 마이그레이션</span>
+          <span class="keyword-tag">동기식 I/O 병목 개선 (응답지연 200ms)</span>
+          <span class="keyword-tag">결제-정산 구조 객체지향 재설계</span>
+          <span class="keyword-tag">대용량 데이터 조회 및 배치 최적화</span>
+        </div>
+      </div>
+
+      <div class="header-right-bottom">
+        <br/>
+        <div class="section-title">Github</div>
+        <a href="https://github.com/Ming-good" class="section-link" target="_blank">https://github.com/Ming-good</a>
       </div>
     </div>
   </div>
@@ -380,11 +529,9 @@
   <div class="main-section">
     <div class="main-section-label">
       <div class="label-line"></div>
-      <br/>
       <h2>Career.</h2>
     </div>
     <div class="main-section-content">
-      <br/>
       <div class="company-name">(주)케이지이니시스 / Backend Engineer</div>
       <div class="company-period">2021.12 ~ current</div>
       <div class="company-desc">KG INICIS.</div>
@@ -394,16 +541,16 @@
         <div class="info-column">
           <div class="info-title">Service</div>
           <ul class="info-list">
-            <li>KFC APP Service 운영&개발 <span class="period-text">- (2023.01 ~ current)</span></li>
-            <li>Paypop(Offline PG Service) 운영&개발 <span class="period-text">- (2021.11 ~ current)</span></li>
-            <li>사내 선불지급수단 Service 운영&개발 <span class="period-text">- (2021.11 ~ current)</span></li>
+            <li>KFC APP Service 운영&개발 <p class="period-text">(2023.01 ~ current)</p></li>
+            <li>Paypop(Offline PG Service) 운영&개발 <p class="period-text">(2021.11 ~ current)</p></li>
+            <li>사내 선불지급수단 Service 운영&개발 <p class="period-text">(2021.11 ~ current)</p></li>
           </ul>
         </div>
         <div class="info-column">
           <div class="info-title">Environment & Tech Stack</div>
           <ul class="info-list">
-            <li><strong>KFC</strong> : Java8, Spring Boot2.7, Netty, Mybatis, Oracle</li>
-            <li><strong>Paypop</strong> : Java8, Spring MVC, Mybatis, Oracle</li>
+            <li>KFC: Java8, Spring Boot2.7, Netty, Mybatis, Oracle</li>
+            <li>Paypop: Java8, Spring MVC, Mybatis, Oracle</li>
           </ul>
         </div>
       </div>
@@ -412,17 +559,17 @@
 
       <div class="experience-title">Legacy 시스템 현대화</div>
       <ul class="experience-list">
-        <li><strong>Spring Boot 마이그레이션 주도:</strong> Spring3.1/JDK1.7 기반의 노후 시스템을 Spring Boot 2.7/JDK1.8 환경으로 성공적으로 전환</li>
-        <li><strong>Logging 개선:</strong> 로깅 프레임워크 최적화(AsyncAppender, AsyncLogger 적용)</li>
-        <li><strong>통신유틸 현대화:</strong> 저수준 통신구조(Apache HttpClient, InputStream, Netty)를 WebClient로 통합하여 유지보수성 향상</li>
-        <li><strong>모니터링 툴 연동:</strong>  Promethus, Grafana, Loki 연동을 통한 시스템 리소스 지표 가시화</li>
+        <li><strong>Spring Boot 마이그레이션:</strong><ul class="sub-experience-list"><li>Spring3.1/JDK1.7 기반의 노후 시스템을 Spring Boot 2.7/JDK1.8 환경으로 성공적으로 전환</li></ul></li>
+        <li><strong>Logging 개선:</strong><ul class="sub-experience-list"><li>로깅 프레임워크 최적화(AsyncAppender, AsyncLogger 적용)</li></ul></li>
+        <li><strong>통신유틸 현대화:</strong><ul class="sub-experience-list"><li>저수준 통신구조(Apache HttpClient, InputStream, Netty)를 WebClient로 통합하여 유지보수성 향상</li></ul></li>
+        <li><strong>모니터링 툴 연동:</strong><ul class="sub-experience-list"><li>Promethus, Grafana, Loki 연동을 통한 시스템 리소스 지표 가시화</li></ul></li>
       </ul>
 
-      <div class="experience-title">가맹점별 직정산 대응을 위한 결제 구조 개선</div>
+      <div class="experience-title">가맹점별 직정산 대응을 위한 결제 구조 개선 (KFC 전금법 대응)</div>
       <ul class="experience-list">
-        <li><strong>KFC 전금법 대응 결제-정산 프로세스 재설계:</strong> 전금법 대응을 위해 기존 단일 MID 결제 구조를 1:N 매핑 및 동적 라우팅 구조로 재설계</li>
-        <li><strong>PG사 전환:</strong> 노후화된 기존 PG 서비스를 이니시스로 전환(휴대폰, 계좌이체)</li>
-        <li> <strong>결제 로직 추상화: </strong>
+        <li><strong>결제-정산 프로세스 재설계:</strong><ul class="sub-experience-list"><li>전금법 대응을 위해 기존 단일 MID 결제 구조를 1:N 매핑 및 동적 라우팅 구조로 재설계</li></ul></li>
+        <li><strong>PG사 전환:</strong><ul class="sub-experience-list"><li>노후화된 기존 PG 서비스를 이니시스로 전환(휴대폰, 계좌이체)</li></ul></li>
+        <li><strong>결제 로직 추상화:</strong>
           <ul class="sub-experience-list">
             <li>모놀리식 분기(if-else)처리된 11개의 결제 수단을 객체지향 기반으로 재설계</li>
             <li>Factory/Strategy/Adapter 패턴을 조합하여 결제 수단별 인터페이스 표준화</li>
@@ -445,8 +592,8 @@
 
       <div class="experience-title">대규모 데이터 처리 및 배치 시스템 최적화</div>
       <ul class="experience-list">
-        <li><strong>대용량 운영 데이터 조회 성능 최적화:</strong>  백오피스 내 Keyset 기법 도입 및 멀티 스레드 병렬 조회를 통해 메모리 안정성 확보 및 조회 속도 개선(3m+ → 5s)</li>
-        <li><strong>배치 수행 시간 단축:</strong> 대량 데이터 처리 시 커넥션 장기간 점유하는 구조적 문제를 Streaming, Chunk단위 병렬화 및 테이블 파티셔닝을 통해 문제 해결 및 최적화 </li>
+        <li><strong>운영 데이터 조회 성능 개선:</strong><ul class="sub-experience-list"><li>백오피스 내 Keyset 기법 도입 및 멀티 스레드 병렬 조회를 통해 메모리 안정성 확보 및 조회 속도 개선(3m+ → 5s)</li></ul></li>
+        <li><strong>배치 수행 시간 단축:</strong><ul class="sub-experience-list"><li>대량 데이터 처리 시 커넥션 장기간 점유하는 구조적 문제를 Streaming, Chunk단위 병렬화 및 테이블 파티셔닝을 통해 문제 해결 및 최적화(스케줄러 + Mybatis)</li></ul></li>
       </ul>
     </div>
   </div>
@@ -454,12 +601,10 @@
   <div class="main-section">
     <div class="main-section-label">
       <div class="label-line"></div>
-      <br/>
       <h2>Skill.</h2>
     </div>
     <div class="main-section-content">
       <div class="skill-category">
-        <br/>
         <div class="skill-category-title">Core Back-end Engineering</div>
         <ul class="experience-list">
           <li>Java8 기반 대규모 트래픽 처리를 위한 멀티스레드 프로그래밍 및 비동기 로직 설계 경험</li>
@@ -480,33 +625,20 @@
       </div>
     </div>
   </div>
-
-
   <div class="main-section">
     <div class="main-section-label">
       <div class="label-line"></div>
-      <br/>
-      <h2>Education.</h2>
+      <h2>Education & Certificate.</h2>
     </div>
     <div class="main-section-content">
       <div class="skill-category">
-        <br/>
         <div class="skill-category-title">컴퓨터 공학과</div>
         <div class="education-period">2020.02 졸업</div>
         <div class="education-desc">경남대학교 - 경남 창원시</div>
       </div>
     </div>
-  </div>
-
-  <div class="main-section">
-    <div class="main-section-label">
-      <div class="label-line"></div>
-      <br/>
-      <h2>Certificate.</h2>
-    </div>
     <div class="main-section-content">
       <div class="skill-category">
-        <br/>
         <div class="skill-category-title">정보처리기사</div>
         <div class="education-period">2019.09 취득</div>
         <div class="education-desc">한국산업인력공단</div>
@@ -514,5 +646,31 @@
     </div>
   </div>
 </div>
+<script>
+  // 사진 업로드 및 미리보기 스크립트
+  const photoInput = document.getElementById('photo-input');
+  const profilePhoto = document.getElementById('profile-photo');
+  const photoContainer = document.getElementById('photo-upload-container');
+  const photoLabel = document.getElementById('photo-label');
+
+  photoInput.addEventListener('change', function(event) {
+    const file = event.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        profilePhoto.src = e.target.result;
+        photoContainer.setAttribute('data-has-photo', 'true');
+        photoLabel.textContent = '사진 변경';
+      }
+      reader.readAsDataURL(file);
+    } else {
+      if (photoContainer.getAttribute('data-has-photo') !== 'true') {
+        profilePhoto.src = "";
+        photoContainer.removeAttribute('data-has-photo');
+        photoLabel.textContent = '사진 추가';
+      }
+    }
+  });
+</script>
 </body>
 </html>
